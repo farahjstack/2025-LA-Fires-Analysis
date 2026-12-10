@@ -2,19 +2,20 @@
 
 ## About
 
-This repository presents an analysis of the January 2025 Palisades and Eaton fires in Los Angeles County using Landsat 8 satellite imagery and fire perimeter data. The analysis uses raster and vector processing in Python to compare true color and false color composites of the burned areas.
+This repository presents an analysis of the January 2025 Palisades and Eaton fires in Los Angeles County using Landsat 8 satellite imagery, land cover data, and fire perimeter data. The analysis uses raster and vector processing in Python to answer two questions: where did the fires burn, and what was on the ground before they did?
 
-A shortwave infrared (SWIR) / near-infrared (NIR) / red false color composite is combined with both fire perimeters in a single map. False color assigns wavelengths we can't see to display colors, which makes burn scars and healthy vegetation easier to tell apart than in a true color image.
+First, a shortwave infrared (SWIR) / near-infrared (NIR) / red false color composite is combined with both fire perimeters in a single map. False color assigns wavelengths we can't see to display colors, which makes burn scars and healthy vegetation easier to tell apart than in a true color image.
+
+Second, the 2023 10 m Annual Land Use Land Cover map (Impact Observatory, Microsoft, and Esri) is accessed from the Microsoft Planetary Computer STAC catalog and clipped to each fire perimeter. Pixel counts per class are converted to area (km²) and percent of each perimeter, which shows how much of each fire was built area, rangeland, or trees.
 
 ## Repository Structure
 
 ```
-eds220-hwk4/
-├── data/                                 # Local data folder (excluded from Git)
-├── hwk4-task2-false-color-STACK.ipynb    # Notebook with code, maps, and written interpretation
-├── hwk4-task2-false-color-STACK.pdf      # Rendered PDF of the notebook
-├── .gitignore                            # Excludes the data/ folder from Git
-└── README.md                             # Project overview, data information, methods, and references
+2025-LA-Fires-Analysis/
+├── data/                            # Local data folder (excluded from Git)
+├── 2025-LA-Fires-Analysis.ipynb     # Notebook with code, maps, land cover statistics, and written interpretation
+├── .gitignore                       # Excludes the data/ folder from Git
+└── README.md                        # Project overview, data information, methods, and references
 ```
 
 ## Data
